@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouch: paint your pain</title>
+<meta name="description" content="Paint where it hurts and how it feels on a 3D figure. Ouch turns it into a clear note for your doctor, in English, from four languages.">
+<meta name="theme-color" content="#0f3b43">
+<link rel="canonical" href="https://ssrineel5.github.io/ouch/">
+<meta property="og:type" content="website"><meta property="og:title" content="Ouch: paint your pain"><meta property="og:description" content="Show your doctor where it hurts and how it feels."><meta property="og:url" content="https://ssrineel5.github.io/ouch/"><meta property="og:image" content="https://ssrineel5.github.io/ouch/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A wooden artist's mannequin with glowing painted pain, beside the words: Paint your pain."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ssrineel5.github.io/ouch/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f3b43'/%3E%3Cpath d='M32 9l5 14 14-6-6 14 14 5-14 5 6 14-14-6-5 14-5-14-14 6 6-14-14-5 14-5-6-14 14 6z' fill='%23ffb49a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Instrument+Sans:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--c0:oklch(97% .012 205);--c1:oklch(88% .03 205);--c3:oklch(55% .07 205);--c4:oklch(40% .06 205);--c5:oklch(32% .052 205);--c6:oklch(25% .043 205);--c7:oklch(18% .032 205);--pop:oklch(84% .1 42);--out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1);--sh:0 18px 40px -16px oklch(10% .04 205/.8),0 3px 10px oklch(10% .04 205/.35)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;color:var(--c0);font:500 17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;background:var(--c6)}
+h1,h2{font-family:Gabarito,system-ui,sans-serif;margin:0;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,66px);font-weight:800;animation:rise .8s var(--out) both}h2{font-size:25px;font-weight:700;line-height:1.1}
+p{margin:0;text-wrap:pretty}button,select,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(.4em);filter:blur(7px)}}
+#stage{position:fixed;inset:0 0 0 min(460px,44vw);height:100svh;background:radial-gradient(80% 65% at 50% 42%,oklch(52% .075 205),oklch(46% .07 205) 30%,oklch(37% .058 205) 60%,oklch(29% .048 205) 84%,var(--c6))}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#side{position:absolute;top:24px;left:28px;font:700 20px Gabarito,sans-serif;pointer-events:none}
+.turn{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;pointer-events:none}.turn button{pointer-events:auto}
+main{position:relative;width:min(460px,44vw);min-height:100svh;padding:28px clamp(18px,2.6vw,38px) 40px;display:grid;gap:28px;align-content:start;background:var(--c6)}
+.top{display:flex;justify-content:space-between;align-items:center;font:800 24px Gabarito,sans-serif}
+select{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--c5);font:600 16px "Instrument Sans",sans-serif}
+section{display:grid;gap:14px}.soft{color:var(--c1)}
+.btn{min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;background:var(--c5);box-shadow:var(--sh);transition:transform .35s var(--spring),background-color .2s}.btn.main{background:var(--pop);color:var(--c7)}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#feel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#feel button{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 12px;border-radius:14px;background:var(--c5);font-weight:600;text-align:left;white-space:normal;line-height:1.2;transition:transform .35s var(--spring),background-color .2s}
+#feel button[aria-pressed=true]{background:var(--c0);color:var(--c7);transform:scale(1.02)}#feel canvas{width:40px;height:40px;flex:none;border-radius:50%;background:oklch(84% .05 75)}
+label{font-weight:600}.lv{display:flex;justify-content:space-between;align-items:baseline}.lv b{font:800 40px/1 Gabarito,sans-serif}.lv b.pop{animation:pop .35s var(--spring)}@keyframes pop{from{transform:scale(.6);opacity:.3}}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:9px;border-radius:9px;background:var(--c3)}input[type=range]::-moz-range-track{height:9px;border-radius:9px;background:var(--c3)}input[type=range]::-webkit-slider-thumb{appearance:none;width:32px;height:32px;margin-top:-11.5px;border-radius:50%;background:var(--pop);box-shadow:var(--sh)}input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:var(--pop)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.chip{position:relative}.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.chip span{display:block;padding:10px 15px;min-height:44px;border-radius:12px;background:var(--c5);font-weight:600;transition:background-color .2s,transform .3s var(--spring)}.chip input:checked+span{background:var(--c0);color:var(--c7);transform:scale(1.03)}.chip input:focus-visible+span{outline:3px solid var(--pop);outline-offset:2px}
+.note{padding:22px;border-radius:18px;background:var(--c0);color:var(--c7);box-shadow:var(--sh);display:grid;gap:12px}.note h2{color:var(--c6)}.note ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.note li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}.note li b{font:800 30px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}.note li span{line-height:1.35}
+.warn{padding:14px 18px;border-radius:14px;background:var(--c5);font-weight:600;font-size:16px}.warn.now{background:var(--pop);color:var(--c7)}
+#days{display:flex;align-items:flex-end;gap:8px;overflow-x:auto;padding:4px}#days button{display:grid;gap:6px;justify-items:center;align-content:end;height:130px;min-width:52px;padding:0;font-size:15px;font-weight:600}#days i{width:34px;border-radius:8px 8px 3px 3px;background:var(--c3);transition:background-color .2s}#days button:hover i,#days .on i{background:var(--pop)}
+footer{font-size:15px;color:var(--c1);display:grid;gap:8px}a{color:inherit;text-underline-offset:.2em}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+#toast{position:fixed;left:50%;bottom:90px;padding:13px 20px;border-radius:14px;background:var(--c0);color:var(--c7);font-weight:600;box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translate(-50%,20px);transition:.35s var(--spring);z-index:9;max-width:90vw}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:820px){#stage{position:sticky;inset:0 auto auto;width:100%;height:48svh;flex:none;z-index:2;box-shadow:0 14px 30px -14px oklch(10% .04 205/.9)}main{width:100%;padding-top:20px}body{display:flex;flex-direction:column}#side{top:12px;text-align:left;padding-left:18px}.turn{bottom:10px}.turn{gap:7px}.turn .btn{min-height:44px;padding:0 13px;font-size:16px}#toast{bottom:20px}}
+@media(max-width:359px){#feel{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{#stage,.noprint,footer,.top{display:none!important}body,main{background:#fff;width:100%}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="view" role="img" aria-label="3D figure you can paint on"></canvas><p id="side"></p><div class="turn"><button class="btn" id="left" aria-label="Turn left">&#8630;</button><button class="btn" id="flip" data-t="flip"></button><button class="btn" id="right" aria-label="Turn right">&#8631;</button><button class="btn" id="undo" data-t="undo" disabled></button></div></div>
+<main>
+  <div class="top"><span>Ouch</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="zh">中文</option></select></div>
+  <section class="noprint"><h1 data-t="h"></h1><p class="soft" data-t="lead"></p><div class="row"><button class="btn" id="demo" data-t="demo"></button></div></section>
+  <section class="noprint"><h2 data-t="feel"></h2><div id="feel"></div><div class="lv"><label for="lv" data-t="strong"></label><b id="lvn">6</b></div><input type="range" id="lv" min="1" max="10" value="6"><p class="soft" data-t="paint"></p></section>
+  <section class="noprint" id="qs"></section>
+  <section><div class="note" id="note"></div><p class="warn" id="warn"></p>
+    <div class="row noprint"><button class="btn main" id="copy" data-t="copy"></button><button class="btn" id="save" data-t="pic"></button><button class="btn" id="keep" data-t="keep"></button></div></section>
+  <section class="noprint" id="hist" hidden><h2 data-t="days"></h2><p class="soft" data-t="daysp"></p><div id="days"></div><div class="row"><button class="btn" id="wipe" data-t="wipe"></button></div></section>
+  <footer><p data-t="priv"></p><p>In 2023, 24.3% of US adults had chronic pain. <a href="https://www.cdc.gov/nchs/products/databriefs/db518.htm" target="_blank" rel="noopener">CDC data</a></p></footer>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
